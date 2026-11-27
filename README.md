@@ -1,34 +1,19 @@
-# Portfolio UI Kit
+# Portfolio — Đặng Hải Cường · Xưởng dựng phim
 
-High-fidelity recreation of the *Poforlial* portfolio site as factored React (JSX) components.
+Trang portfolio một file (`index.html`), không cần build. Bố cục:
 
-## Files
+- **Hero "giữa xưởng"**: nhân vật 3D (`assets/character.png`) ngồi giữa, sáu màn hình kính bay quanh (showreel, thống kê, kênh, timeline, công cụ, dự án đang làm). Kéo chuột để xoay. Nếu chưa có `character.png`, trang tự dùng `assets/portrait.jpg`.
+- **Showreel**: khung program monitor; bấm vào để mở video Drive.
+- **Timeline tác phẩm**: cuộn trang để tua playhead qua các clip V1/V2/A1; màn hình phía trên đổi theo clip đang nằm dưới playhead.
+- **Kênh**: dạng project bin.
+- **Giới thiệu** và **Liên hệ** (export settings).
 
-- `index.html` — the interactive kit: mounts React, loads all components, stitches them into a clickable single-page recreation.
-- `Nav.jsx` — top navigation + mobile drawer
-- `Hero.jsx` — name, tagline, CTAs, stats, orbs, noise
-- `Showreel.jsx` — 16/9 frame with glass play button
-- `Ticker.jsx` — infinite horizontal skill marquee
-- `Work.jsx` — filter row + 3-column card grid
-- `Card.jsx` — single work card with tilt + arrow bubble
-- `About.jsx` — avatar frame + story + tool tags
-- `Contact.jsx` — mega headline + contact pills
-- `Footer.jsx` — copyright + credit
-- `Modal.jsx` — video modal (opens on card click)
-- `tokens.css` — imported tokens + the ported subset of `Poforlial/style.css`
+## Sửa nội dung
 
-## What's faithful
+Mọi nội dung nằm trong `const CONFIG = {...}` ở cuối `index.html`: tagline, số liệu, kỹ năng, kênh, video (Google Drive ID). Video đầu tiên trong danh sách được dùng làm showreel.
 
-Colors, type, radii, shadows, spacing, hover states, ghost-glitch on the hero title, drifting orbs, noise overlay, filter row, status badge, contact pill shape, giant card numerals, accent→purple underline on section titles — all ported 1:1 from the source CSS.
+## Xem thử trên máy
 
-## What's simplified
+Mở `index.html` bằng trình duyệt, hoặc chạy `npx serve .` rồi vào http://localhost:3000.
 
-- Custom cursor is **off** (turned out of the way for the preview so the iframe feels normal).
-- Magnetic buttons & 3D card tilt are **off** (distracting in a static grid preview).
-- Page loader is **off** (unnecessary for a UI kit demo).
-- Video embeds link out (no autoplay iframes in the kit).
-- Scramble text on hover is off.
-
-## Sources
-
-All components derived from `Poforlial/index.html` + `Poforlial/style.css` + `Poforlial/main.js`. No assets were available in the source mount; every image slot falls back to the built-in SVG placeholder.
+Các file `.jsx` và `tokens.css` ở thư mục gốc là bản UI kit React cũ; trang mới không dùng chúng. Bản `index.html` cũ vẫn còn trong lịch sử git (commit `01d19e3`).
