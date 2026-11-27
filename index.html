@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12100e">
 <title>Đặng Hải Cường — Xưởng dựng phim</title>
 <meta name="description" content="Portfolio của Đặng Hải Cường — freelance video editor: dựng clip thương hiệu, sự kiện, talking head, short-form.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,7 +100,7 @@ h2.title em{font-style:italic;color:var(--amber);font-weight:400}
 .orb__now b{font-family:var(--serif);font-size:1.15rem;display:block}
 .stage__hint{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:.72rem;color:var(--dim);white-space:nowrap}
 @media(max-width:960px){
-  .hero{grid-template-columns:1fr;padding-top:100px;text-align:left}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:100px;text-align:left}
   .stage{height:520px;min-height:0}
   .orb{width:150px;margin:-55px 0 0 -75px;padding:9px}
 }
@@ -134,7 +135,8 @@ section{position:relative}
 .tl__sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:84px 4vw 24px;gap:18px}
 .tl__top{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:stretch}
 .tl__prog{position:relative;border-radius:14px;overflow:hidden;background:#0b0a09;border:1px solid var(--line2);cursor:pointer;min-height:0}
-.tl__prog img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.tl__prog img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
+.tl__prog img.bgblur{object-fit:cover;filter:blur(22px) brightness(.55);transform:scale(1.15)}
 .tl__prog .ph{position:absolute;inset:0;background:linear-gradient(135deg,#3a2a1a,#15120f)}
 .tl__prog .badge{position:absolute;top:12px;left:12px;font-family:var(--mono);font-size:.7rem;background:rgba(0,0,0,.6);padding:5px 10px;border-radius:6px;display:flex;gap:8px;align-items:center}
 .tl__prog .monitor__play span{width:64px;height:64px}
@@ -170,11 +172,42 @@ section{position:relative}
 .playhead::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top:9px solid var(--amber)}
 .tl__note{font-size:.72rem;color:var(--dim);text-align:center}
 @media(max-width:900px){
-  .tl__top{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:14px}
+  .tl__top{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start;gap:14px}
   .tl__prog{aspect-ratio:16/9}
   .tl__info h3{font-size:1.4rem;margin-bottom:6px}
   .tl__info p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.88rem;margin-bottom:8px}
   .tl__info .tags{display:none}
+}
+
+/* SHORTS (LAB TÒ MÒ) */
+.shorts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1040px;margin:0 auto}
+.phone{position:relative;border-radius:26px;padding:8px;background:linear-gradient(160deg,#2a241e,#15120f);border:1px solid var(--line2);box-shadow:0 30px 60px -30px rgba(0,0,0,.9);cursor:pointer;transition:transform .5s var(--ease)}
+.phone:hover{transform:translateY(-8px) rotate(-.6deg)}
+.phone__scr{position:relative;aspect-ratio:9/16;border-radius:19px;overflow:hidden;background:#0b0a09}
+.phone__scr img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.phone:hover .phone__scr img{transform:scale(1.05)}
+.phone__scr::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.85))}
+.phone__notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:34%;height:16px;border-radius:999px;background:#0b0a09;z-index:2}
+.phone__meta{position:absolute;left:14px;right:14px;bottom:14px;z-index:2}
+.phone__meta h3{font-size:.92rem;font-weight:600;line-height:1.35;margin-bottom:8px}
+.phone__meta span{font-size:.72rem;color:#fff;opacity:.85;display:flex;align-items:center;gap:6px}
+.phone__meta span::before{content:"";width:0;height:0;border-left:7px solid var(--amber);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.phone__badge{position:absolute;top:40px;left:14px;z-index:2;font-size:.66rem;font-weight:600;background:var(--tally);color:#fff;padding:3px 8px;border-radius:6px}
+.shorts__foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:30px}
+.yt{display:flex;align-items:center;gap:12px}
+.yt__av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffd54a,#ff8a3d);display:grid;place-items:center;font-size:1.3rem}
+.yt b{display:block;font-family:var(--serif);font-size:1.15rem}
+.yt small{color:var(--muted);font-size:.8rem}
+.modal__vid.vert{aspect-ratio:9/16;max-height:78vh;margin:0 auto}
+.modal__box.vert{width:auto;max-width:min(460px,100%)}
+@media(max-width:960px){.shorts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:860px){
+  .shorts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -4vw;padding:6px 4vw 14px;gap:12px;scrollbar-width:none}
+  .shorts::-webkit-scrollbar{display:none}
+  .phone{flex:0 0 62%;scroll-snap-align:center}
+  .phone:hover{transform:none}
+  .modal__box.vert{max-width:100%;width:100%}
+  .modal__vid.vert{max-height:72svh;width:auto}
 }
 
 /* CHANNELS (bin) */
@@ -229,6 +262,51 @@ footer{padding:40px 4vw;display:flex;justify-content:space-between;gap:20px;flex
 
 .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .reveal.in{opacity:1;transform:none}
+/* ===== ĐIỆN THOẠI ===== */
+.dock{display:none}
+.tl__swipe{display:none;justify-content:space-between;align-items:center;font-size:.72rem;color:var(--dim)}
+@media(max-width:860px){
+  .nav{padding:12px 4vw;padding-top:max(12px,env(safe-area-inset-top))}
+  .tc{font-size:.75rem;min-width:0;padding:6px 10px}
+  .dock{display:flex;position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;gap:2px;padding:6px;border-radius:20px;background:rgba(30,26,22,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line2);box-shadow:0 18px 40px -12px rgba(0,0,0,.8);transition:transform .35s var(--ease),opacity .35s}
+  .dock.hide{transform:translate(-50%,140%);opacity:0}
+  .dock a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;padding:8px 6px 6px;border-radius:14px;font-size:.64rem;color:var(--muted);-webkit-tap-highlight-color:transparent}
+  .dock a svg{width:20px;height:20px}
+  .dock a.on{color:#1a1207;background:var(--amber)}
+  footer{padding-bottom:110px}
+  .hero{min-height:auto;padding:84px 5vw 40px;gap:0}
+  .stage{order:-1;height:min(108vw,460px);margin:0 -5vw 8px}
+  .orb{width:132px;margin:-48px 0 0 -66px;padding:8px;border-radius:11px}
+  .orb__hd{font-size:.6rem;margin-bottom:5px}
+  .orb__stats b{font-size:1.05rem}
+  .orb__now{font-size:.68rem}.orb__now b{font-size:.95rem}
+  .orb__ch div{font-size:.62rem}.orb__ch em{width:18px;height:18px}
+  .orb__tools span{font-size:.58rem;padding:2px 6px}
+  .stage__hint{bottom:-4px}
+  .hero h1{font-size:clamp(2.7rem,13vw,3.6rem)}
+  .hero__desc{margin:16px 0 24px;font-size:1rem}
+  .btns .btn{flex:1;justify-content:center;min-height:48px;white-space:nowrap;padding:14px 16px}
+  .stats{margin-top:30px;gap:18px;justify-content:space-between}
+  .stat b{font-size:1.8rem}
+  .sec{padding:80px 0}
+  .tl__sticky{height:100svh;padding:70px 4vw 92px;gap:12px;justify-content:space-between}
+  .tl__top{flex:0 1 auto}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4vw;padding:0 4vw}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex-shrink:0;min-height:38px}
+  .tl__panel{--th:44px !important}
+  .tl__body{grid-template-columns:40px 1fr}
+  .tl__heads div{padding:0 8px}
+  .tl__note{display:none}
+  .tl__swipe{display:flex}
+  .monitor__play span{width:64px;height:64px}
+  .monitor__cap .label{display:none}
+  .modal{padding:0;align-items:flex-end}
+  .modal__box{border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  .modal__x{width:48px;height:48px}
+}
+.tl__swipe button{width:44px;height:36px;border-radius:10px;border:1px solid var(--line2);color:var(--text);font-size:1rem}
+@media(hover:none){.monitor__screen:hover img{transform:none;filter:none}.orb:hover{border-color:var(--line2)}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.ticker__in{animation:none}}
 </style>
 </head>
@@ -240,6 +318,7 @@ footer{padding:40px 4vw;display:flex;justify-content:space-between;gap:20px;flex
   <div class="nav__links" id="navLinks">
     <a href="#showreel">Showreel</a>
     <a href="#timeline">Tác phẩm</a>
+    <a href="#shorts">Shorts</a>
     <a href="#channels">Kênh</a>
     <a href="#about">Giới thiệu</a>
     <a href="#contact">Liên hệ</a>
@@ -299,7 +378,7 @@ footer{padding:40px 4vw;display:flex;justify-content:space-between;gap:20px;flex
   <div class="tl__sticky">
     <div class="tl__top">
       <div class="tl__prog" id="tlProg">
-        <div class="ph"></div><img id="tlImg" alt="">
+        <div class="ph"></div><img id="tlBg" class="bgblur" alt=""><img id="tlImg" alt="">
         <div class="badge"><span class="rec"></span><span id="tlClipNo">Clip 01</span></div>
         <div class="monitor__play"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#1a1207"><polygon points="7 4 20 12 7 20"/></svg></span></div>
       </div>
@@ -326,6 +405,25 @@ footer{padding:40px 4vw;display:flex;justify-content:space-between;gap:20px;flex
       </div>
     </div>
     <div class="tl__note">Cuộn để tua timeline · bấm vào clip để xem</div>
+    <div class="tl__swipe"><button id="tlPrev" aria-label="Clip trước">‹</button><span>Vuốt timeline hoặc cuộn để tua</span><button id="tlNext" aria-label="Clip sau">›</button></div>
+  </div>
+</section>
+
+<!-- SHORTS LAB TÒ MÒ -->
+<section class="sec" id="shorts">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <div>
+        <div class="label"><b>03</b> · Kênh riêng · YouTube Shorts</div>
+        <h2 class="title">Khoa học <em>giải mã Việt Nam</em></h2>
+      </div>
+      <p class="lede">Kênh LAB TÒ MÒ do mình tự làm từ A đến Z: kịch bản, giọng đọc, đồ họa, phụ đề karaoke và dựng. Lướt hoặc bấm để xem.</p>
+    </div>
+    <div class="shorts reveal" id="shortsGrid"></div>
+    <div class="shorts__foot reveal">
+      <div class="yt"><div class="yt__av">🧪</div><div><b>LAB TÒ MÒ</b><small id="ytSub"></small></div></div>
+      <a class="btn btn--ghost" id="ytLink" target="_blank" rel="noopener">Xem kênh trên YouTube ↗</a>
+    </div>
   </div>
 </section>
 
@@ -334,7 +432,7 @@ footer{padding:40px 4vw;display:flex;justify-content:space-between;gap:20px;flex
   <div class="wrap">
     <div class="sec__hd reveal">
       <div>
-        <div class="label"><b>03</b> · Project bin</div>
+        <div class="label"><b>04</b> · Project bin</div>
         <h2 class="title">Kênh <em>đã đồng hành</em></h2>
       </div>
       <p class="lede">Viết nội dung, dựng clip, set-up góc quay cho các kênh YouTube, TikTok và fanpage thương hiệu.</p>
@@ -357,7 +455,7 @@ footer{padding:40px 4vw;display:flex;justify-content:space-between;gap:20px;flex
       </div>
     </div>
     <div class="reveal">
-      <div class="label"><b>04</b> · Người ngồi ghế dựng</div>
+      <div class="label"><b>05</b> · Người ngồi ghế dựng</div>
       <h2 class="title">Mỗi dự án là <em>một câu chuyện</em></h2>
       <p id="aboutText"></p>
       <div class="fx" id="fx"></div>
@@ -369,7 +467,7 @@ footer{padding:40px 4vw;display:flex;justify-content:space-between;gap:20px;flex
 <section class="sec" id="contact">
   <div class="wrap">
     <div class="export reveal" id="export">
-      <div class="label"><b>05</b> · Export settings</div>
+      <div class="label"><b>06</b> · Export settings</div>
       <h2>Cùng dựng câu chuyện <em>tiếp theo.</em></h2>
       <div class="render"><i></i></div>
       <div class="btns" id="contactBtns"></div>
@@ -378,6 +476,14 @@ footer{padding:40px 4vw;display:flex;justify-content:space-between;gap:20px;flex
 </section>
 
 <footer><span>© 2026 Đặng Hải Cường</span><span>Dựng trong xưởng riêng · 25fps</span></footer>
+
+<nav class="dock" id="dock" aria-label="Điều hướng">
+  <a href="#top" data-sec="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Xưởng</a>
+  <a href="#showreel" data-sec="showreel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Reel</a>
+  <a href="#timeline" data-sec="timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h10M3 12h16M3 17h7"/><path d="M15 3v18" stroke-width="2.2"/></svg>Tác phẩm</a>
+  <a href="#channels" data-sec="channels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Kênh</a>
+  <a href="#contact" data-sec="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H8l-4 4z"/></svg>Liên hệ</a>
+</nav>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="modal__box">
@@ -398,28 +504,44 @@ const CONFIG = {
     { label:"Facebook", href:"https://www.facebook.com/hai.cuong.454619" },
   ],
   channels: [
+    { handle:"@labtomo", name:"LAB TÒ MÒ", platform:"YouTube", url:"https://www.youtube.com/@labtomo", year:"Kênh riêng · 2026", live:true, mono:"LT", grad:"linear-gradient(135deg,#ffd54a,#ff8a3d)", roles:["Kịch bản","Voice AI","Đồ họa","Editor"] },
     { handle:"@omhimalayas", name:"OM Himalayas", platform:"Facebook", url:"https://www.facebook.com/omhimalayas", year:"5/2026 — nay", live:true, mono:"OM", grad:"linear-gradient(135deg,#F59E0B,#7C2D12)", roles:["Editor","Content","Media"] },
     { handle:"@giayhadu", name:"Giày HADU", platform:"TikTok", url:"https://www.tiktok.com/@giayhadu", year:"2025 — 5/2026", mono:"GH", grad:"linear-gradient(135deg,#ffb547,#d9480f)", roles:["Editor","Content","Media"] },
     { handle:"@vohuyenthienthu", name:"Võ Huyền Thiên Thư", platform:"YouTube", url:"https://youtube.com/@vohuyenthienthu", year:"Long-form · Postcard", mono:"VT", grad:"linear-gradient(135deg,#10B981,#0EA5E9)", roles:["Editor","Set-up góc quay"] },
     { handle:"@phongthuy6.0", name:"Phong Thủy 6.0", platform:"YouTube", url:"https://youtube.com/@phongthuy6.0", year:"2023 — 2024", mono:"PT", grad:"linear-gradient(135deg,#8B5CF6,#6366F1)", roles:["Content writer","Editor"] },
     { handle:"@taralebds", name:"Tara Le BDS", platform:"TikTok", url:"https://www.tiktok.com/@taralebds", year:"2023 — 2024", mono:"TL", grad:"linear-gradient(135deg,#EC4899,#06B6D4)", roles:["Editor","Content"] },
   ],
-  // video đầu tiên được dùng làm showreel
+  // Kênh YouTube riêng + 4 Shorts nổi bật (lấy ID trong link youtube.com/shorts/ID)
+  youtube: {
+    name:"LAB TÒ MÒ", url:"https://www.youtube.com/@labtomo", sub:"@labtomo · khoa học giải mã Việt Nam",
+    shorts: [
+      { id:"F1rnOYXKkic", title:"70 mét dưới biển Hội An có kho báu 500 năm", views:"20N lượt xem", hot:true },
+      { id:"dMHNtCn-KDU", title:"400 năm không phân hủy — bí ẩn nhục thân chùa Đậu", views:"4,7N lượt xem" },
+      { id:"z14Xk0AUH4Q", title:"Giếng cổ nghìn năm không bao giờ cạn", views:"4,7N lượt xem" },
+      { id:"uSxdoRdpB98", title:"Vì sao thành Cổ Loa lại có hình xoắn ốc?", views:"Mới nhất" },
+    ],
+  },
+  // video đầu tiên được dùng làm showreel — nguồn: thư mục Drive "Các video đã làm"
   videos: [
+    { title:"TVC OM Himalayas Adventure", category:"brand", driveId:"1ulAYoGVH1pcIa_xLB9IQPK2G0OLtdoGU", description:"TVC cho dòng trải nghiệm Adventure của OM Himalayas — nhịp dựng điện ảnh, cảnh núi tuyết và hành trình.", tags:["TVC","OM Himalayas","Adventure"] },
+    { title:"KV Sound Healing Concert 2026", category:"event", driveId:"1SORnYVGfwOMvEWEss00NegmCrqsXGlWR", description:"Video key visual cho Sound Healing Concert 2026 — không khí âm nhạc trị liệu, ánh sáng và chuyển cảnh mềm.", tags:["Key visual","Concert","Sound healing"] },
+    { title:"Everest Base Camp", category:"travel", driveId:"1lC61HqVDfmXUia-8NKu4fWpjj0O_7mVA", description:"Hành trình tới Everest Base Camp — cảnh trekking, núi tuyết và khoảnh khắc trên đường.", tags:["Trekking","Nepal","Du lịch"] },
     { title:"Recap — Grand Opening Hà Nội", category:"event", driveId:"1ICk8BuHHr3NaWE-Zbo6thGo2lBgd9jP0", description:"Recap sự kiện Grand Opening OM Himalayas Hà Nội: không gian khai trương, khách mời và những khoảnh khắc nổi bật trong ngày mở cửa.", tags:["Recap","Grand Opening","OM Hà Nội"] },
     { title:"Recap trước opening", category:"event", driveId:"1KuS1-ABlO0MvKMw9F6wqJnh1Z1aaZqJv", description:"Những khoảnh khắc chuẩn bị trước ngày khai trương OM Himalayas Hà Nội, từ không gian, sản phẩm đến không khí trước sự kiện.", tags:["Behind the scenes","Opening","OM Hà Nội"] },
-    { title:"Một ngày ở Kathmandu", category:"vlog", driveId:"1N4c5n9W0-Xh2xDlLZdIvA4B2nWGLlLtx", description:"Vlog một ngày khám phá Kathmandu, Nepal — nhịp kể tự nhiên, gần gũi, kết hợp cảnh đời sống, hành trình và trải nghiệm địa phương.", tags:["Vlog","Kathmandu","Nepal"] },
-    { title:"Vinh danh cuối năm", category:"event", driveId:"13ClDtDRTfsuN9kpxqtgqLLNqfKxdnOzA", description:"Video tổng kết & vinh danh cuối năm — dựng nhanh, năng lượng mạnh, âm nhạc cao trào.", tags:["Sự kiện","Highlight","Color grade"] },
-    { title:"Ra mắt sản phẩm mới", category:"product", driveId:"1GTWJorSXWM5vxyrBJoW_v2yw3RQxOsYU", description:"Video ra mắt sản phẩm — nhấn mạnh chi tiết, hero shot, typography động.", tags:["Sản phẩm","Motion","Launch"] },
-    { title:"Talk Biker", category:"storytelling", driveId:"1AZVDnonLUO2Xr5IvJ2pjEwOvrwYjyRje", description:"Câu chuyện của những người đam mê xe — phỏng vấn kết hợp B-roll đường phố.", tags:["Storytelling","Documentary","B-roll"] },
-    { title:"Đu trend TikTok", category:"trend", driveId:"1AObgICO1zxEi1LmMPkiQqx5KlE9nCDCZ", description:"Bắt trend nhanh cho nội dung short-form — cắt nhịp theo beat, hook 3 giây đầu.", tags:["TikTok","Short-form","Trend"] },
-    { title:"Recap cuối năm", category:"event", driveId:"1kRNNoqmSk1si3mUwQ__lBpKJyYFh2E5q", description:"Recap tổng kết cuối năm — highlight khoảnh khắc đáng nhớ, năng lượng cao.", tags:["Recap","Sự kiện","Highlight"] },
+    { title:"Phỏng vấn SHC 2026", category:"talking-head", driveId:"1uqDJhftY2JR05lnDheWu0PloIpfKKCVh", description:"Phỏng vấn tại sự kiện SHC 2026 — âm thanh sạch, cắt nhịp tự nhiên, xen B-roll sự kiện.", tags:["Phỏng vấn","SHC 2026","Sự kiện"] },
+    { title:"Minigame SHC 2026", category:"event", driveId:"1jqoKQQpGoMiTte0-MqFd5pGVp0pAzs-F", description:"Video minigame cho SHC 2026 — dựng vui, nhanh, phục vụ tương tác mạng xã hội.", tags:["Minigame","SHC 2026","Social"] },
+    { title:"Bánh bao A Sữa", category:"product", driveId:"117liw4Zd-98zqUcjseFDB3F2q1QhsVXU", description:"Clip giới thiệu bánh bao A Sữa — cận cảnh món ăn, nhịp ngắn cho short-form.", tags:["F&B","Sản phẩm","Video dọc"] },
+    { title:"Bánh bao A Sữa — review", category:"product", driveId:"1UFbCZIqYA80IH8OxKAnPgJYNRUIwZkHG", description:"Clip review bánh bao A Sữa cho TikTok/Reels — hook nhanh, cảnh ăn thử, chữ nổi bật.", tags:["Review","F&B","Short-form"] },
+    { title:"Bánh bao A Sữa — review 2", category:"product", driveId:"1OUycTUqXemcjLBFh_TE5XXjaJOKwmeRr", description:"Phiên bản review thứ hai — góc quay và nhịp dựng khác để thử nghiệm nội dung.", tags:["Review","F&B","Short-form"] },
     { title:"Câu chuyện doanh nghiệp", category:"storytelling", driveId:"1rvWEKpdNZMHuHEZMullMMZuxs5JwlY9g", description:"Câu chuyện phía sau doanh nghiệp — hành trình, con người và giá trị cốt lõi.", tags:["Storytelling","Doanh nghiệp","Documentary"] },
     { title:"Brand film doanh nghiệp", category:"storytelling", driveId:"1e3Eme7JAcWqmYUcntFkmFi_dTCRbuCJK", description:"Câu chuyện phía sau doanh nghiệp — hành trình, con người và giá trị cốt lõi.", tags:["Storytelling","Doanh nghiệp","Brand film"] },
-    { title:"Trung Deal talking head", category:"talking-head", driveId:"1CPDpPdxD7hXEl06W5S9m5mYY8FeVcdli", description:"Talking head cho Trung Deal — âm thanh sạch, ánh sáng chuẩn studio, cắt nhịp tự nhiên.", tags:["Talking head","Interview","Cinematic"] },
+    { title:"Tùng Deal talking head", category:"talking-head", driveId:"1CPDpPdxD7hXEl06W5S9m5mYY8FeVcdli", description:"Talking head cho Tùng Deal — âm thanh sạch, ánh sáng chuẩn studio, cắt nhịp tự nhiên.", tags:["Talking head","Interview","Video dọc"] },
+    { title:"Tổng kết cuối năm 2025", category:"event", driveId:"13ClDtDRTfsuN9kpxqtgqLLNqfKxdnOzA", description:"Video tổng kết & vinh danh cuối năm 2025 — dựng nhanh, năng lượng mạnh, âm nhạc cao trào.", tags:["Sự kiện","Highlight","Color grade"] },
+    { title:"Recap cuối năm", category:"event", driveId:"1kRNNoqmSk1si3mUwQ__lBpKJyYFh2E5q", description:"Recap tổng kết cuối năm — highlight khoảnh khắc đáng nhớ, năng lượng cao.", tags:["Recap","Sự kiện","Highlight"] },
+    { title:"Clip sản phẩm", category:"product", driveId:"1GTWJorSXWM5vxyrBJoW_v2yw3RQxOsYU", description:"Video sản phẩm — nhấn mạnh chi tiết, hero shot, typography động.", tags:["Sản phẩm","Motion","Video dọc"] },
   ],
 };
-const CAT = { event:"Sự kiện", product:"Sản phẩm", storytelling:"Kể chuyện", trend:"Trend", "talking-head":"Talking head", vlog:"Vlog" };
+const CAT = { brand:"Thương hiệu", event:"Sự kiện", travel:"Du lịch", product:"Sản phẩm", storytelling:"Kể chuyện", "talking-head":"Phỏng vấn", trend:"Trend", vlog:"Vlog" };
 const thumb = (v,w=800) => v.driveId ? `https://drive.google.com/thumbnail?id=${v.driveId}&sz=w${w}` : "";
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -469,7 +591,7 @@ let mx=0,my=0;
 stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect(); mx=(e.clientX-r.left)/r.width-.5; my=(e.clientY-r.top)/r.height-.5;});
 function orbitFrame(){
   const r=stage.getBoundingClientRect();
-  const RX=r.width*0.42, RY=r.height*0.09, cy=r.height*0.08;
+  const small=r.width<600; const RX=r.width*(small?0.36:0.42), RY=r.height*0.09, cy=r.height*(small?0.02:0.08);
   if(!dragging){ vel*=0.94; angle+= (reduce?0:0.0028)+vel; }
   const n=panels.length;
   panels.forEach((p,i)=>{
@@ -497,7 +619,9 @@ const tk=CONFIG.skills.map(s=>`<span>${esc(s)}</span>`).join(""); $("#ticker").i
 /* ---------- timeline ---------- */
 const vids=CONFIG.videos, N=vids.length;
 const CLIP=260, GAP=10, UNIT=CLIP+GAP;
-$("#timeline").style.setProperty("--tlh", `${Math.max(300, N*55+100)}vh`);
+const isPhone=()=>matchMedia("(max-width:860px)").matches;
+const setTlh=()=>$("#timeline").style.setProperty("--tlh", `${Math.max(300, N*(isPhone()?38:55)+100)}vh`);
+setTlh(); addEventListener("resize",setTlh);
 const trV=$("#trV"), trT=$("#trT"), trA=$("#trA");
 const wave = seed => { let d="M0 20"; for(let x=0;x<=CLIP;x+=4){ const h=4+Math.abs(Math.sin(x*.09+seed)*Math.cos(x*.023+seed*2))*14; d+=` M${x} ${20-h} L${x} ${20+h}`;} return `<svg viewBox="0 0 ${CLIP} 40" preserveAspectRatio="none"><path d="${d}" stroke="rgba(60,207,145,.8)" stroke-width="2"/></svg>`; };
 vids.forEach((v,i)=>{
@@ -523,8 +647,11 @@ function updateTimeline(){
   $("#tlTc").textContent=toTC(p*N*30);
   const i=Math.min(N-1,Math.floor(pos/UNIT));
   if(i!==cur){
+    if(cur!==-1) buzz();
     cur=i; const v=vids[i];
-    const img=$("#tlImg"); img.style.opacity=0; img.onload=()=>img.style.opacity=1; hideBroken(img); img.src=thumb(v,1200);
+    const img=$("#tlImg"), bg=$("#tlBg"); img.style.opacity=0; bg.style.opacity=0;
+    img.onload=()=>{img.style.opacity=1; bg.style.opacity=1;}; hideBroken(img); hideBroken(bg);
+    img.src=thumb(v,1200); bg.src=thumb(v,200);
     $("#tlTitle").textContent=v.title; $("#tlDesc").textContent=v.description;
     $("#tlCat").textContent=CAT[v.category]||v.category; $("#tlClipNo").textContent=`Clip ${pad(i+1)} / ${pad(N)}`;
     $("#tlTags").innerHTML=v.tags.map(t=>`<span>${esc(t)}</span>`).join("");
@@ -532,6 +659,27 @@ function updateTimeline(){
     $("#chips").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.c===v.category));
   }
 }
+
+/* ---------- shorts ---------- */
+const YT=CONFIG.youtube;
+$("#ytSub").textContent=YT.sub; $("#ytLink").href=YT.url;
+$("#shortsGrid").innerHTML=YT.shorts.map((v,i)=>`
+  <div class="phone" data-short="${i}" role="button" tabindex="0" aria-label="Xem: ${esc(v.title)}">
+    <div class="phone__scr">
+      <div class="phone__notch"></div>
+      ${v.hot?'<span class="phone__badge">🔥 Nổi bật</span>':""}
+      <img src="https://i.ytimg.com/vi/${v.id}/oar2.jpg" data-fb="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy">
+      <div class="phone__meta"><h3>${esc(v.title)}</h3><span>${esc(v.views)}</span></div>
+    </div>
+  </div>`).join("");
+$("#shortsGrid").querySelectorAll("img").forEach(img=>{
+  const fb=()=>{ if(img.dataset.fb){ img.src=img.dataset.fb; img.dataset.fb=""; } else img.style.opacity=0; };
+  img.addEventListener("error",fb); img.addEventListener("load",()=>{ if(img.naturalWidth<=120) fb(); });   // 120×90 = ảnh "không có" của YouTube
+});
+$("#shortsGrid").querySelectorAll(".phone").forEach(el=>{
+  const go=()=>openShort(+el.dataset.short);
+  el.addEventListener("click",go); el.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
+});
 
 /* ---------- channels ---------- */
 $("#binCount").textContent=`${CONFIG.channels.length} mục`;
@@ -551,9 +699,14 @@ $("#contactBtns").innerHTML=CONFIG.contact.map(c=>`<a class="btn ${c.primary?"bt
 /* ---------- modal ---------- */
 const modal=$("#modal");
 function openVideo(i){ const v=vids[i]; if(!v) return;
+  const probe=new Image(); probe.onload=()=>{ if(probe.naturalHeight>probe.naturalWidth && modal.classList.contains("open")){ $("#modalVid").classList.add("vert"); document.querySelector(".modal__box").classList.add("vert"); } }; probe.src=thumb(v,200);
   $("#modalVid").innerHTML=`<iframe src="https://drive.google.com/file/d/${v.driveId}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
   $("#modalTitle").textContent=v.title; $("#modalDesc").textContent=v.description; modal.classList.add("open"); document.body.style.overflow="hidden"; }
-function closeModal(){ modal.classList.remove("open"); $("#modalVid").innerHTML=""; document.body.style.overflow=""; }
+function openShort(i){ const v=YT.shorts[i]; if(!v) return;
+  $("#modalVid").classList.add("vert"); document.querySelector(".modal__box").classList.add("vert");
+  $("#modalVid").innerHTML=`<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  $("#modalTitle").textContent=v.title; $("#modalDesc").textContent=`${YT.name} · ${v.views}`; modal.classList.add("open"); document.body.style.overflow="hidden"; }
+function closeModal(){ modal.classList.remove("open"); $("#modalVid").innerHTML=""; $("#modalVid").classList.remove("vert"); document.querySelector(".modal__box").classList.remove("vert"); document.body.style.overflow=""; }
 $("#modalX").onclick=closeModal; modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openVideo(+b.dataset.open)));
@@ -569,6 +722,23 @@ function onScroll(){
   navA.forEach(a=>a.classList.toggle("on",a===on));
 }
 addEventListener("scroll",onScroll,{passive:true}); addEventListener("resize",onScroll); onScroll();
+/* ---------- điện thoại: rung nhẹ, vuốt timeline, dock ---------- */
+const buzz=()=>{ try{ if(isPhone() && navigator.vibrate) navigator.vibrate(8); }catch(e){} };
+$("#tlPrev").onclick=()=>jumpToClip(Math.max(0,cur-1));
+$("#tlNext").onclick=()=>jumpToClip(Math.min(N-1,cur+1));
+let sx=null, sy=null;
+const tlPanel=document.querySelector(".tl__panel");
+tlPanel.addEventListener("touchstart",e=>{sx=e.touches[0].clientX; sy=e.touches[0].clientY;},{passive:true});
+tlPanel.addEventListener("touchend",e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
+  if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.3) jumpToClip(Math.min(N-1,Math.max(0,cur+(dx<0?1:-1)))); },{passive:true});
+const dock=$("#dock"), dockA=[...dock.querySelectorAll("a")];
+let lastY=scrollY;
+addEventListener("scroll",()=>{
+  const y=scrollY; dock.classList.toggle("hide", y>lastY+6 && y>400 && !modal.classList.contains("open")); if(y<lastY-6||y<400) dock.classList.remove("hide"); lastY=y;
+  let on=dockA[0]; dockA.forEach(a=>{ const sec=document.getElementById(a.dataset.sec); if(sec && sec.getBoundingClientRect().top<innerHeight*.45) on=a; });
+  dockA.forEach(a=>a.classList.toggle("on",a===on));
+},{passive:true});
+dockA[0].classList.add("on");
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.15});
 document.querySelectorAll(".reveal,.export").forEach(el=>io.observe(el));
 </script>
