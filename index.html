@@ -179,6 +179,37 @@ section{position:relative}
   .tl__info .tags{display:none}
 }
 
+/* TÁC PHẨM — chế độ điện thoại */
+.chips button small{opacity:.55;font-size:.7em;margin-left:3px}
+.mstrip{display:none}
+.mstrip__bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.mstrip__bar button{width:52px;height:42px;border-radius:12px;border:1px solid var(--line2);font-size:1.3rem;color:var(--text);background:var(--panel)}
+.mstrip__bar button:active{background:var(--amber);color:#1a1207}
+.mstrip__row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -4vw;padding:8px calc(50vw - 20vw) 12px;scrollbar-width:none;overscroll-behavior-x:contain}
+.mstrip__row::-webkit-scrollbar{display:none}
+.mcard{flex:0 0 40vw;max-width:210px;scroll-snap-align:center;position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(135deg,#3a2a1a,#15120f);text-align:left;opacity:.5;transform:scale(.9);transition:transform .35s var(--ease),opacity .35s,border-color .35s,box-shadow .35s;-webkit-tap-highlight-color:transparent}
+.mcard.on{opacity:1;transform:none;border-color:var(--amber);box-shadow:0 0 0 1px var(--amber),0 16px 30px -12px rgba(255,181,71,.5)}
+.mcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mcard::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.88))}
+.mcard span{position:absolute;left:10px;right:10px;bottom:9px;z-index:1;font-size:.76rem;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mcard i{position:absolute;top:8px;left:8px;z-index:1;font-style:normal;font-family:var(--mono);font-size:.64rem;background:rgba(0,0,0,.65);padding:2px 6px;border-radius:5px}
+.mcard em{position:absolute;top:8px;right:8px;z-index:1;font-style:normal;font-size:.58rem;font-weight:700;background:#ffd54a;color:#1a1207;padding:2px 6px;border-radius:5px}
+.mstrip__hint{text-align:center;font-size:.72rem;color:var(--dim)}
+@media(max-width:860px){
+  .tl.tl--m{height:auto}
+  .tl--m .tl__sticky{position:relative;height:auto;padding:76px 4vw 40px;gap:14px;justify-content:flex-start}
+  .tl--m .tl__panel,.tl--m .tl__note{display:none}
+  .tl--m .mstrip{display:block}
+  .tl--m .tl__top{gap:12px}
+  .tl--m .tl__prog{border-radius:16px}
+  .tl--m .tl__info .label{margin-bottom:6px}
+  .tl--m .tl__info h3{font-size:1.35rem;min-height:2.3em}
+  .tl--m .tl__info p{-webkit-line-clamp:2;min-height:2.9em}
+  .tl--m .chips{margin:0 -4vw;padding:2px 4vw 4px}
+  .tl--m .chips button{min-height:40px;border-radius:999px;padding:0 14px;background:var(--panel)}
+  .tl--m .chips button.on{background:var(--amber);color:#1a1207;border-color:var(--amber)}
+}
+
 /* SHORTS (LAB TÒ MÒ) */
 .shorts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1040px;margin:0 auto}
 .phone{position:relative;border-radius:26px;padding:8px;background:linear-gradient(160deg,#2a241e,#15120f);border:1px solid var(--line2);box-shadow:0 30px 60px -30px rgba(0,0,0,.9);cursor:pointer;transition:transform .5s var(--ease)}
@@ -405,7 +436,11 @@ footer{padding:40px 4vw;display:flex;justify-content:space-between;gap:20px;flex
       </div>
     </div>
     <div class="tl__note">Cuộn để tua timeline · bấm vào clip để xem</div>
-    <div class="tl__swipe"><button id="tlPrev" aria-label="Clip trước">‹</button><span>Vuốt timeline hoặc cuộn để tua</span><button id="tlNext" aria-label="Clip sau">›</button></div>
+    <div class="mstrip">
+      <div class="mstrip__bar"><button id="mPrev" aria-label="Video trước">‹</button><span id="mCount"></span><button id="mNext" aria-label="Video sau">›</button></div>
+      <div class="mstrip__row" id="mRow"></div>
+      <div class="mstrip__hint">Vuốt để chọn · chạm lần nữa để xem</div>
+    </div>
   </div>
 </section>
 
@@ -514,6 +549,41 @@ const CONFIG = {
   // Kênh YouTube riêng + 4 Shorts nổi bật (lấy ID trong link youtube.com/shorts/ID)
   youtube: {
     name:"LAB TÒ MÒ", url:"https://www.youtube.com/@labtomo", sub:"@labtomo · khoa học giải mã Việt Nam",
+    // toàn bộ video của kênh — hiện trong mục Tác phẩm (lọc "LAB TÒ MÒ")
+    videos: [
+      { id:"etE6E5ID5Qg", t:"Bạch Đằng: con sông nuốt chửng hạm đội 2 đế chế", long:true },
+      { id:"uSxdoRdpB98", t:"Vì sao thành Cổ Loa lại có hình xoắn ốc?", v:"900" },
+      { id:"WUg2crYlyEI", t:"Chỉ một sợi dây mà chơi được mọi nốt nhạc?", v:"598" },
+      { id:"F1rnOYXKkic", t:"70 mét dưới biển Hội An có kho báu 500 năm", v:"20N" },
+      { id:"hbOw5aoKiSI", t:"Đá biết hát — bộ đàn đá 3.000 năm tuổi", v:"1,2N" },
+      { id:"msTJhSj2Im0", t:"2.000 ngọn núi mọc từ biển? Bí mật vịnh Hạ Long", v:"1,8N" },
+      { id:"5u-loxoJZRs", t:"Vì sao mây nằm dưới chân bạn ở Tà Xùa?", v:"1,3N" },
+      { id:"z14Xk0AUH4Q", t:"Giếng cổ nghìn năm không bao giờ cạn", v:"4,7N" },
+      { id:"cRLH3u55ifI", t:"200 tảng đá khắc chưa ai đọc được ở Sa Pa", v:"1,4N" },
+      { id:"dMHNtCn-KDU", t:"400 năm không phân hủy — bí ẩn nhục thân chùa Đậu", v:"4,7N" },
+      { id:"mjmHMOVOwFs", t:"Tháp gạch 800 năm không cần vữa?", v:"1,1N" },
+      { id:"Y2A7j1Wkjo8", t:"Sống dưới 10 mét đất, họ thở bằng cách nào?", v:"1,3N" },
+      { id:"FwV6nGFjveM", t:"GTA 6 tông xe 200 km/h vẫn bước ra… ngoài đời thì sao?", v:"1,3N" },
+      { id:"tNrJJwLNYXQ", t:"Hòn đảo Việt Nam sinh ra từ lửa — Lý Sơn", v:"2,9N" },
+      { id:"7RLwMKuVPn8", t:"Dòng sông 14 km chảy xuyên qua ruột núi — động Phong Nha", v:"4,7N" },
+      { id:"PSX0wv2fbKw", t:"Con vật không bao giờ chết vì già — sứa bất tử", v:"2,7N" },
+      { id:"zpnnwo8iyVg", t:"Đóng băng cứng đơ, tim ngừng đập… vẫn sống lại?", v:"1,3N" },
+      { id:"KljN8xlEleA", t:"Phóng xạ gấp 1000 lần mức chết người… vẫn sống?", v:"2,1N" },
+      { id:"30gH_K9L1zY", t:"Hang này có cả rừng và mây riêng bên trong", v:"27N" },
+      { id:"bmDSSXvpIyg", t:"Con vật này từng sống sót ngoài vũ trụ", v:"31N" },
+      { id:"CJLJ_dUeb7I", t:"Đá 20 tấn xếp chồng không cần vữa, đứng vững 600 năm", v:"20N" },
+      { id:"cwtG7ExbL4k", t:"Loại giấy Việt để hàng trăm năm vẫn không mục nát", v:"1,7N" },
+      { id:"W20gZyTuP5Y", t:"500 năm dưới biển mà vẫn bóng loáng — gốm Chu Đậu", v:"5,1N" },
+      { id:"EMIzdL7a_v4", t:"Bí mật nỏ thần An Dương Vương", v:"1,6N" },
+      { id:"MC6BpU-60lQ", t:"Bạn chưa từng thực sự chạm vào chiếc điện thoại đang cầm", v:"4,2N" },
+      { id:"N0P3tAPtg20", t:"Con vật có 3 trái tim — tim chính ngừng đập khi bơi", v:"3,5N" },
+      { id:"1LjJH3MW8OI", t:"Chiếc thìa này nặng hơn cả một ngọn núi", v:"11N" },
+      { id:"sGhlgOzuMus", t:"Bánh chưng xanh là nhờ… kim loại?", v:"809" },
+      { id:"mSR3YPPSxSg", t:"Sơn Tinh – Thủy Tinh thật ra là… dự báo thời tiết?", v:"902" },
+      { id:"pJ4dWmD3Q7o", t:"Yết Kiêu lặn được bao lâu?", v:"2,2N" },
+      { id:"oA6f0r53gS0", t:"Ngô Quyền thắng trận Bạch Đằng nhờ… Mặt Trăng?", v:"1,3N" },
+      { id:"dIgug6zoA5Q", t:"Nếu Mặt Trời biến mất, bạn vẫn không biết trong 8 phút 20 giây", v:"1,8N" },
+    ],
     shorts: [
       { id:"F1rnOYXKkic", title:"70 mét dưới biển Hội An có kho báu 500 năm", views:"20N lượt xem", hot:true },
       { id:"dMHNtCn-KDU", title:"400 năm không phân hủy — bí ẩn nhục thân chùa Đậu", views:"4,7N lượt xem" },
@@ -541,8 +611,9 @@ const CONFIG = {
     { title:"Clip sản phẩm", category:"product", driveId:"1GTWJorSXWM5vxyrBJoW_v2yw3RQxOsYU", description:"Video sản phẩm — nhấn mạnh chi tiết, hero shot, typography động.", tags:["Sản phẩm","Motion","Video dọc"] },
   ],
 };
-const CAT = { brand:"Thương hiệu", event:"Sự kiện", travel:"Du lịch", product:"Sản phẩm", storytelling:"Kể chuyện", "talking-head":"Phỏng vấn", trend:"Trend", vlog:"Vlog" };
-const thumb = (v,w=800) => v.driveId ? `https://drive.google.com/thumbnail?id=${v.driveId}&sz=w${w}` : "";
+const CAT = { lab:"LAB TÒ MÒ", brand:"Thương hiệu", event:"Sự kiện", travel:"Du lịch", product:"Sản phẩm", storytelling:"Kể chuyện", "talking-head":"Phỏng vấn", trend:"Trend", vlog:"Vlog" };
+const thumb = (v,w=800) => v.yt ? `https://i.ytimg.com/vi/${v.yt}/${v.long?"hqdefault":"oar2"}.jpg`
+  : v.driveId ? `https://drive.google.com/thumbnail?id=${v.driveId}&sz=w${w}` : "";
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pad = n => String(n).padStart(2,"0");
@@ -559,7 +630,7 @@ if(charImg.complete && !charImg.naturalWidth) charFallback();
 
 const V0 = CONFIG.videos[0];
 const panels = [
-  { cls:"orb--reel", hd:"Showreel", go:()=>openVideo(0),
+  { cls:"orb--reel", hd:"Showreel", go:()=>openItem(CONFIG.videos[0]),
     html:`<div class="scr"><img src="${thumb(V0,400)}" alt=""><div class="play"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="#1a1207"><polygon points="7 4 20 12 7 20"/></svg></span></div></div>` },
   { hd:"Thống kê", go:()=>scrollToId("about"),
     html:`<div class="orb__stats">${CONFIG.stats.map(s=>`<div><b>${s.n}+</b><small>${s.l.split(" ")[0]}</small></div>`).join("")}</div>` },
@@ -617,48 +688,88 @@ let reelT=0; setInterval(()=>{reelT=(reelT+0.04)%90; $("#reelTc").textContent=to
 const tk=CONFIG.skills.map(s=>`<span>${esc(s)}</span>`).join(""); $("#ticker").innerHTML=tk+tk;
 
 /* ---------- timeline ---------- */
-const vids=CONFIG.videos, N=vids.length;
+const LABV=CONFIG.youtube.videos.map(v=>({ title:v.t, category:"lab", yt:v.id, long:!!v.long, group:"lab",
+  description: v.long ? "Video dài trên kênh LAB TÒ MÒ — kịch bản, giọng đọc, đồ họa và dựng do mình tự làm."
+                      : `Shorts khoa học trên kênh LAB TÒ MÒ — kịch bản, giọng đọc, đồ họa và dựng do mình tự làm · ${v.v} lượt xem.`,
+  tags:["LAB TÒ MÒ", v.long?"Video dài":"Shorts", "Khoa học"] }));
+const ALL=[...CONFIG.videos.map(v=>({...v,group:"client"})), ...LABV];
+const FILTERS=[{k:"all",l:"Tất cả"},{k:"client",l:"Dự án khách hàng"},{k:"lab",l:"LAB TÒ MÒ"},
+  ...[...new Set(CONFIG.videos.map(v=>v.category))].map(c=>({k:"c:"+c,l:CAT[c]||c}))];
+const match=(v,k)=> k==="all" || (k==="client"&&v.group==="client") || (k==="lab"&&v.group==="lab") || k==="c:"+v.category;
+let filter="all", vids=ALL, N=vids.length, cur=-1, mobile=false;
 const CLIP=260, GAP=10, UNIT=CLIP+GAP;
 const isPhone=()=>matchMedia("(max-width:860px)").matches;
-const setTlh=()=>$("#timeline").style.setProperty("--tlh", `${Math.max(300, N*(isPhone()?38:55)+100)}vh`);
-setTlh(); addEventListener("resize",setTlh);
+const buzz=()=>{ try{ if(mobile && navigator.vibrate) navigator.vibrate(8); }catch(e){} };
+const tlSec=$("#timeline"), strip=$("#tlStrip"), view=$("#tlView"), mRow=$("#mRow");
 const trV=$("#trV"), trT=$("#trT"), trA=$("#trA");
 const wave = seed => { let d="M0 20"; for(let x=0;x<=CLIP;x+=4){ const h=4+Math.abs(Math.sin(x*.09+seed)*Math.cos(x*.023+seed*2))*14; d+=` M${x} ${20-h} L${x} ${20+h}`;} return `<svg viewBox="0 0 ${CLIP} 40" preserveAspectRatio="none"><path d="${d}" stroke="rgba(60,207,145,.8)" stroke-width="2"/></svg>`; };
-vids.forEach((v,i)=>{
-  const left=i*UNIT;
-  trV.insertAdjacentHTML("beforeend",`<div class="clip clip--v" data-i="${i}" style="left:${left}px;width:${CLIP}px"><img src="${thumb(v,400)}" alt="" loading="lazy"><span>${pad(i+1)} · ${esc(v.title)}</span></div>`);
-  trT.insertAdjacentHTML("beforeend",`<div class="clip clip--t" style="left:${left+30}px;width:${CLIP-60}px">${esc(CAT[v.category]||v.category)}</div>`);
-  trA.insertAdjacentHTML("beforeend",`<div class="clip clip--a" style="left:${left}px;width:${CLIP}px">${wave(i*1.7)}</div>`);
-});
-trV.querySelectorAll("img").forEach(hideBroken);
-trV.querySelectorAll(".clip").forEach(c=>c.addEventListener("click",()=>openVideo(+c.dataset.i)));
-const cats=[...new Set(vids.map(v=>v.category))];
-$("#chips").innerHTML=cats.map(c=>`<button data-c="${c}">${CAT[c]||c}</button>`).join("");
-$("#chips").addEventListener("click",e=>{ const c=e.target.dataset.c; if(!c) return; jumpToClip(vids.findIndex(v=>v.category===c)); });
-$("#tlProg").addEventListener("click",()=>openVideo(cur));
 
-const tlSec=$("#timeline"), strip=$("#tlStrip"), view=$("#tlView");
-let cur=-1;
-function tlProgress(){ const r=tlSec.getBoundingClientRect(); const total=tlSec.offsetHeight-innerHeight; return Math.min(1,Math.max(0,-r.top/total)); }
-function jumpToClip(i){ const total=tlSec.offsetHeight-innerHeight; const p=(i+.5)/N; scrollTo({top:tlSec.offsetTop+p*total,behavior:"smooth"}); }
-function updateTimeline(){
-  const p=tlProgress(), pos=p*N*UNIT;           // vị trí playhead trên timeline (px)
-  strip.style.transform=`translateX(${view.clientWidth/2-pos}px)`;
-  $("#tlTc").textContent=toTC(p*N*30);
-  const i=Math.min(N-1,Math.floor(pos/UNIT));
-  if(i!==cur){
-    if(cur!==-1) buzz();
-    cur=i; const v=vids[i];
-    const img=$("#tlImg"), bg=$("#tlBg"); img.style.opacity=0; bg.style.opacity=0;
-    img.onload=()=>{img.style.opacity=1; bg.style.opacity=1;}; hideBroken(img); hideBroken(bg);
-    img.src=thumb(v,1200); bg.src=thumb(v,200);
-    $("#tlTitle").textContent=v.title; $("#tlDesc").textContent=v.description;
-    $("#tlCat").textContent=CAT[v.category]||v.category; $("#tlClipNo").textContent=`Clip ${pad(i+1)} / ${pad(N)}`;
-    $("#tlTags").innerHTML=v.tags.map(t=>`<span>${esc(t)}</span>`).join("");
-    trV.querySelectorAll(".clip").forEach((c,k)=>{c.classList.toggle("on",k===i);c.classList.toggle("dim",k!==i);});
-    $("#chips").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.c===v.category));
+function renderChips(){
+  $("#chips").innerHTML=FILTERS.map(f=>{ const n=ALL.filter(v=>match(v,f.k)).length;
+    return `<button data-f="${f.k}" class="${f.k===filter?"on":""}">${esc(f.l)} <small>${n}</small></button>`; }).join("");
+}
+function renderTimeline(){
+  vids=ALL.filter(v=>match(v,filter)); N=vids.length; cur=-1;
+  tlSec.style.setProperty("--tlh", mobile ? "auto" : `${Math.max(300, N*24+100)}vh`);
+  trV.innerHTML=trT.innerHTML=trA.innerHTML=""; mRow.innerHTML="";
+  if(mobile){
+    mRow.innerHTML=vids.map((v,i)=>`<button class="mcard" data-i="${i}" aria-label="${esc(v.title)}">
+      <img src="${thumb(v,400)}" alt="" loading="lazy">${v.group==="lab"?'<em>LAB TÒ MÒ</em>':""}<i>${pad(i+1)}</i><span>${esc(v.title)}</span></button>`).join("");
+    mRow.querySelectorAll("img").forEach(hideBroken);
+    mRow.scrollLeft=0; setClip(0);
+  } else {
+    vids.forEach((v,i)=>{ const left=i*UNIT;
+      trV.insertAdjacentHTML("beforeend",`<div class="clip clip--v" data-i="${i}" style="left:${left}px;width:${CLIP}px"><img src="${thumb(v,400)}" alt="" loading="lazy"><span>${pad(i+1)} · ${esc(v.title)}</span></div>`);
+      trT.insertAdjacentHTML("beforeend",`<div class="clip clip--t" style="left:${left+30}px;width:${CLIP-60}px">${esc(CAT[v.category]||v.category)}</div>`);
+      trA.insertAdjacentHTML("beforeend",`<div class="clip clip--a" style="left:${left}px;width:${CLIP}px">${wave(i*1.7)}</div>`);
+    });
+    trV.querySelectorAll("img").forEach(hideBroken);
+    updateTimeline();
   }
 }
+function setClip(i){
+  if(i===cur || !vids[i]) return;
+  if(cur!==-1) buzz();
+  cur=i; const v=vids[i];
+  const img=$("#tlImg"), bg=$("#tlBg"); img.style.opacity=0; bg.style.opacity=0;
+  img.onload=()=>{img.style.opacity=1; bg.style.opacity=1;}; hideBroken(img); hideBroken(bg);
+  img.src=thumb(v,1200); bg.src=thumb(v,200);
+  $("#tlTitle").textContent=v.title; $("#tlDesc").textContent=v.description;
+  $("#tlCat").textContent=CAT[v.category]||v.category; $("#tlClipNo").textContent=`${pad(i+1)} / ${pad(N)}`;
+  $("#mCount").textContent=`${pad(i+1)} / ${pad(N)}`;
+  $("#tlTags").innerHTML=v.tags.map(t=>`<span>${esc(t)}</span>`).join("");
+  trV.querySelectorAll(".clip").forEach((c,k)=>{c.classList.toggle("on",k===i);c.classList.toggle("dim",k!==i);});
+  mRow.querySelectorAll(".mcard").forEach((c,k)=>c.classList.toggle("on",k===i));
+}
+function tlProgress(){ const r=tlSec.getBoundingClientRect(); const total=tlSec.offsetHeight-innerHeight; return Math.min(1,Math.max(0,-r.top/Math.max(1,total))); }
+function jumpToClip(i){ i=Math.min(N-1,Math.max(0,i));
+  if(mobile){ const c=mRow.children[i]; if(c) mRow.scrollTo({left:c.offsetLeft-(mRow.clientWidth-c.clientWidth)/2,behavior:"smooth"}); setClip(i); return; }
+  const total=tlSec.offsetHeight-innerHeight; scrollTo({top:tlSec.offsetTop+((i+.5)/N)*total,behavior:"smooth"}); }
+function updateTimeline(){
+  if(mobile) return;
+  const p=tlProgress(), pos=p*N*UNIT;
+  strip.style.transform=`translateX(${view.clientWidth/2-pos}px)`;
+  $("#tlTc").textContent=toTC(p*N*30);
+  setClip(Math.min(N-1,Math.max(0,Math.round((pos-CLIP/2)/UNIT))));
+}
+// chọn clip giữa dải khi vuốt (điện thoại)
+let mTick=0;
+mRow.addEventListener("scroll",()=>{ cancelAnimationFrame(mTick); mTick=requestAnimationFrame(()=>{
+  const mid=mRow.scrollLeft+mRow.clientWidth/2; let best=0, bd=1e9;
+  [...mRow.children].forEach((c,k)=>{ const d=Math.abs(c.offsetLeft+c.clientWidth/2-mid); if(d<bd){bd=d;best=k;} });
+  setClip(best); }); },{passive:true});
+mRow.addEventListener("click",e=>{ const c=e.target.closest(".mcard"); if(!c) return; const i=+c.dataset.i; if(i===cur) openItem(vids[i]); else jumpToClip(i); });
+trV.addEventListener("click",e=>{ const c=e.target.closest(".clip"); if(c) openItem(vids[+c.dataset.i]); });
+$("#mPrev").onclick=()=>jumpToClip(cur-1); $("#mNext").onclick=()=>jumpToClip(cur+1);
+$("#tlProg").addEventListener("click",()=>openItem(vids[cur]));
+$("#chips").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  filter=b.dataset.f; renderChips(); renderTimeline();
+  if(!mobile) scrollTo({top:tlSec.offsetTop+2,behavior:"smooth"});
+  b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"}); });
+function applyMode(){ const m=isPhone(); if(m===mobile && N && (mobile?mRow.children.length:trV.children.length)) return; mobile=m; tlSec.classList.toggle("tl--m",mobile);
+  const chips=$("#chips"); if(mobile) document.querySelector(".tl__top").before(chips); else document.querySelector(".tl__info").appendChild(chips);
+  renderTimeline(); }
+renderChips(); applyMode(); addEventListener("resize",applyMode);
 
 /* ---------- shorts ---------- */
 const YT=CONFIG.youtube;
@@ -698,9 +809,15 @@ $("#contactBtns").innerHTML=CONFIG.contact.map(c=>`<a class="btn ${c.primary?"bt
 
 /* ---------- modal ---------- */
 const modal=$("#modal");
-function openVideo(i){ const v=vids[i]; if(!v) return;
-  const probe=new Image(); probe.onload=()=>{ if(probe.naturalHeight>probe.naturalWidth && modal.classList.contains("open")){ $("#modalVid").classList.add("vert"); document.querySelector(".modal__box").classList.add("vert"); } }; probe.src=thumb(v,200);
-  $("#modalVid").innerHTML=`<iframe src="https://drive.google.com/file/d/${v.driveId}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+function openItem(v){ if(!v) return;
+  const box=document.querySelector(".modal__box"), mv=$("#modalVid");
+  if(v.yt){
+    mv.classList.toggle("vert",!v.long); box.classList.toggle("vert",!v.long);
+    mv.innerHTML=`<iframe src="https://www.youtube.com/embed/${v.yt}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  } else {
+    const probe=new Image(); probe.onload=()=>{ if(probe.naturalHeight>probe.naturalWidth && modal.classList.contains("open")){ mv.classList.add("vert"); box.classList.add("vert"); } }; probe.src=thumb(v,200);
+    mv.innerHTML=`<iframe src="https://drive.google.com/file/d/${v.driveId}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  }
   $("#modalTitle").textContent=v.title; $("#modalDesc").textContent=v.description; modal.classList.add("open"); document.body.style.overflow="hidden"; }
 function openShort(i){ const v=YT.shorts[i]; if(!v) return;
   $("#modalVid").classList.add("vert"); document.querySelector(".modal__box").classList.add("vert");
@@ -709,7 +826,7 @@ function openShort(i){ const v=YT.shorts[i]; if(!v) return;
 function closeModal(){ modal.classList.remove("open"); $("#modalVid").innerHTML=""; $("#modalVid").classList.remove("vert"); document.querySelector(".modal__box").classList.remove("vert"); document.body.style.overflow=""; }
 $("#modalX").onclick=closeModal; modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
-document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openVideo(+b.dataset.open)));
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openItem(CONFIG.videos[+b.dataset.open])));
 function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:"smooth"}); }
 
 /* ---------- scroll: timecode, nav, reveal ---------- */
@@ -722,15 +839,7 @@ function onScroll(){
   navA.forEach(a=>a.classList.toggle("on",a===on));
 }
 addEventListener("scroll",onScroll,{passive:true}); addEventListener("resize",onScroll); onScroll();
-/* ---------- điện thoại: rung nhẹ, vuốt timeline, dock ---------- */
-const buzz=()=>{ try{ if(isPhone() && navigator.vibrate) navigator.vibrate(8); }catch(e){} };
-$("#tlPrev").onclick=()=>jumpToClip(Math.max(0,cur-1));
-$("#tlNext").onclick=()=>jumpToClip(Math.min(N-1,cur+1));
-let sx=null, sy=null;
-const tlPanel=document.querySelector(".tl__panel");
-tlPanel.addEventListener("touchstart",e=>{sx=e.touches[0].clientX; sy=e.touches[0].clientY;},{passive:true});
-tlPanel.addEventListener("touchend",e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
-  if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.3) jumpToClip(Math.min(N-1,Math.max(0,cur+(dx<0?1:-1)))); },{passive:true});
+/* ---------- điện thoại: dock ---------- */
 const dock=$("#dock"), dockA=[...dock.querySelectorAll("a")];
 let lastY=scrollY;
 addEventListener("scroll",()=>{
